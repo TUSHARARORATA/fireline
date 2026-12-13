@@ -1,0 +1,22 @@
+# Secrets and local state must never reach the public GitHub repo
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfvars
+.env
+.env.*
+credentials*
+*.secret
+__pycache__/
+demo/work/
+
+# Video tools kept private
+demo/
+
+# Cached raw downloads
+feeds/cache/
+node_modules/
+.venv/
+media-build/
+!.env.example

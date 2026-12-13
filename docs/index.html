@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireLine: bushfire risk to power substations, live</title>
+<meta name="description" content="FireLine joins NASA satellite hotspots, live wind and official fire incidents to every substation in NSW and Victoria, and a Streaming Agent on Confluent recommends what the control room should do.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root { --bg:#0f1419; --panel:#182029; --line:#2c3a47; --text:#eef2f5; --muted:#b4c0cb; --accent:#ff8a3d;
+          --isolate:#ff5c5c; --patrol:#ffb547; --watch:#6cb6ff; --none:#9aa7b3; --ok:#4fd18b; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text) }
+  a { color:#8cc8ff }
+  :focus-visible { outline:3px solid #ffd166; outline-offset:2px }
+  .skip { position:absolute; left:-999px; top:0; background:#ffd166; color:#000; padding:8px 12px; z-index:2000 }
+  .skip:focus { left:8px }
+  header { padding:18px 24px 10px; border-bottom:1px solid var(--line) }
+  h1 { margin:0; font-size:26px } h1 span { color:var(--accent) }
+  .pitch { margin:4px 0 0; color:var(--muted) }
+  .meta { margin-top:6px; font-size:13px; color:var(--muted) }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-weight:600; font-size:12px; border:1px solid currentColor }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; padding:14px 24px; margin:0; list-style:none }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 12px }
+  .kpi b { display:block; font-size:24px } .kpi span { color:var(--muted); font-size:13px }
+  main { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; padding:0 24px 24px }
+  @media (max-width:900px) { main { grid-template-columns:1fr } #map { height:340px } }
+  .dark-tiles { filter: invert(1) hue-rotate(190deg) brightness(.85) contrast(.9) saturate(.4) }
+  .leaflet-control-attribution { background:rgba(15,20,25,.85) !important; color:#d6dee5 } .leaflet-control-attribution a { color:#8cc8ff }
+  #map { height:calc(100vh - 250px); min-height:420px; border-radius:10px; border:1px solid var(--line) }
+  .legend { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); margin:8px 0 0; padding:0; list-style:none }
+  .dot { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px }
+  .filters button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px }
+  .filters button[aria-pressed="true"] { background:#2b3d4f; border-color:#8cc8ff }
+  #list { list-style:none; margin:0; padding:0; max-height:calc(100vh - 300px); overflow:auto }
+  @media (max-width:900px) { #list { max-height:none } }
+  .card { background:var(--panel); border:1px solid var(--line); border-left:6px solid var(--none); border-radius:10px; padding:12px 14px; margin-bottom:10px }
+  .card.isolate { border-left-color:var(--isolate) } .card.patrol { border-left-color:var(--patrol) } .card.watch { border-left-color:var(--watch) }
+  .card h3 { margin:0 0 2px; font-size:16px }
+  .row { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--muted) }
+  .act { font-weight:700 } .act.isolate { color:var(--isolate) } .act.patrol { color:var(--patrol) } .act.watch { color:var(--watch) } .act.none { color:var(--none) }
+  .card p { margin:6px 0 }
+  .facts { font-size:13px; color:var(--muted) }
+  .decide { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px }
+  .decide button { font:inherit; font-size:13px; padding:6px 12px; border-radius:6px; cursor:pointer; border:1px solid var(--line); background:#22303d; color:var(--text) }
+  .decide button.confirm { border-color:var(--ok) } .decide button.dismiss { border-color:var(--isolate) }
+  .decide select { font:inherit; font-size:13px; background:#22303d; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px }
+  .decided { font-weight:600; color:var(--ok) }
+  details { margin-top:16px } summary { cursor:pointer; font-weight:600 }
+  table { width:100%; border-collapse:collapse; font-size:13px } th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line) }
+  .note { font-size:13px; color:var(--muted); background:#1d2833; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:0 0 10px }
+  footer { padding:0 24px 24px; color:var(--muted); font-size:13px }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0) }
+</style>
+</head>
+<body>
+<a class="skip" href="#recs">Skip to recommendations</a>
+<header>
+  <h1><span aria-hidden="true">&#9650;</span> FireLine</h1>
+  <p class="pitch">NASA satellite hotspots + live wind + official fire incidents, joined to every substation in NSW and Victoria in Confluent Flink. A Streaming Agent says what the control room should do; a person decides.</p>
+  <p class="meta"><span id="mode" class="badge">loading</span> <span id="updated"></span></p>
+</header>
+
+<ul class="kpis" id="kpis" aria-label="Key numbers"></ul>
+
+<main>
+  <section aria-labelledby="map-h">
+    <h2 id="map-h" class="sr-only">Map of substations with recommendations</h2>
+    <div id="map" role="region" aria-label="Map. The same recommendations are listed in text on the right."></div>
+    <ul class="legend" aria-label="Map legend">
+      <li><span class="dot" style="background:var(--isolate)"></span>Isolate review</li>
+      <li><span class="dot" style="background:var(--patrol)"></span>Send patrol</li>
+      <li><span class="dot" style="background:var(--watch)"></span>Watch</li>
+      <li><span class="dot" style="background:var(--none)"></span>No action</li>
+      <li><span class="dot" style="background:#fff;border:2px solid var(--accent)"></span>Official fire incident</li>
+    </ul>
+  </section>
+
+  <section id="recs" aria-labelledby="recs-h" tabindex="-1">
+    <h2 id="recs-h" style="margin:0 0 8px;font-size:18px">Agent recommendations</h2>
+    <p id="snapnote" class="note" hidden>This is a read-only copy of a real run (data/state.json). Run FireLine locally to confirm or dismiss; decisions go to the <code>operator_decisions</code> topic and the agent reads them on its next run.</p>
+    <div class="filters" role="group" aria-label="Filter by recommended action" id="filters"></div>
+    <p id="count" class="sr-only" aria-live="polite"></p>
+    <ul id="list"></ul>
+    <details>
+      <summary>Official fire incidents in the feed (<span id="inc-n">0</span>)</summary>
+      <div style="overflow:auto"><table><caption class="sr-only">Official incidents from NSW RFS and VIC Emergency</caption>
+        <thead><tr><th scope="col">Agency</th><th scope="col">Incident</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Size (ha)</th></tr></thead>
+        <tbody id="inc"></tbody></table></div>
+    </details>
+  </section>
+</main>
+<footer>
+  Data: <a href="https://firms.modaps.eosdis.nasa.gov/active_fire/">NASA FIRMS VIIRS</a>,
+  <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (substations),
+  <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://www.rfs.nsw.gov.au/fire-information/fires-near-me">NSW RFS</a>,
+  <a href="https://emergency.vic.gov.au/">VIC Emergency</a>. Built on Confluent Cloud: Kafka, Schema Registry, Flink, Streaming Agents, Real-Time Context Engine, Lightning Tables.
+  Recommendations support, never replace, the network's fire procedures.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const ACTIONS = [["ISOLATE REVIEW","isolate","Isolate review"],["SEND PATROL","patrol","Send patrol"],["WATCH","watch","Watch"],["NO ACTION","none","No action"]];
+const CLS = Object.fromEntries(ACTIONS.map(a => [a[0], a[1]]));
+const COLOR = {isolate:"#ff5c5c", patrol:"#ffb547", watch:"#6cb6ff", none:"#9aa7b3"};
+let state = null, live = false, filter = "ALL", markers = {}, map = null, layer = null;
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "text") n.textContent = v; else if (k === "class") n.className = v; else n.setAttribute(k, v); }
+  kids.forEach(k => n.append(k)); return n;
+}
+const num = (v, d = 1) => (v === null || v === undefined || v === "") ? "?" : Number(v).toFixed(d).replace(/\.0+$/, "");
+const name = a => a.asset_name || ("Unnamed substation" + (a.operator ? " (" + a.operator + ")" : ""));
+const compass = deg => deg === null || deg === undefined ? "?" : ["N","NE","E","SE","S","SW","W","NW"][Math.round(deg / 45) % 8];
+
+async function load() {
+  try { const r = await fetch("api/state", {cache:"no-store"}); if (!r.ok) throw 0; state = await r.json(); if (state.error) throw 0; live = true; }
+  catch { const r = await fetch("data/state.json", {cache:"no-store"}); state = await r.json(); live = false; }
+  render();
+}
+
+function render() {
+  const c = state.counts;
+  document.getElementById("mode").textContent = live ? "LIVE from Lightning Tables" : "Snapshot of a real run";
+  document.getElementById("mode").style.color = live ? "#4fd18b" : "#ffd166";
+  document.getElementById("updated").textContent = "Updated " + new Date(state.updated_at).toLocaleString();
+  document.getElementById("snapnote").hidden = live;
+  const k = document.getElementById("kpis"); k.textContent = "";
+  [[c.assets_exposed, "substations had satellite heat within 10 km"], [c.risk_windows, "substation windows scored by Flink"],
+   [c.industrial_windows, "windows recognised as industrial heat"], [c.agent_runs, "agent recommendations"],
+   [(c.by_action["ISOLATE REVIEW"]||0) + " / " + (c.by_action["SEND PATROL"]||0), "isolate reviews / patrols"],
+   [c.reviewed, c.reviewed ? `operator reviews (${c.confirmed} confirmed, ${c.reviewed - c.confirmed} dismissed)` : "operator reviews"]]
+    .forEach(([v, t]) => k.append(el("li", {class:"kpi"}, el("b", {text:String(v)}), el("span", {text:t}))));
+  const f = document.getElementById("filters"); f.textContent = "";
+  [["ALL", "All (" + state.actions.length + ")"], ...ACTIONS.map(a => [a[0], a[2] + " (" + (c.by_action[a[0]]||0) + ")"])].forEach(([v, t]) => {
+    const b = el("button", {type:"button", "aria-pressed": String(filter === v), text:t});
+    b.onclick = () => { filter = v; render(); }; f.append(b);
+  });
+  drawList(); drawMap(); drawIncidents();
+}
+
+function drawList() {
+  const list = document.getElementById("list"); list.textContent = "";
+  const rows = state.actions.filter(a => filter === "ALL" || a.action === filter);
+  document.getElementById("count").textContent = rows.length + " recommendations shown";
+  rows.forEach((a, i) => {
+    const cls = CLS[a.action] || "none";
+    const li = el("li", {class:"card " + cls, id:"card-" + i});
+    li.append(el("h3", {}, el("span", {class:"act " + cls, text:(a.action || "NO ANSWER")}), document.createTextNode(" \u2014 " + name(a))));
+    li.append(el("div", {class:"row"},
+      el("span", {text:(a.operator || "operator unknown") + (a.voltage_kv ? " \u00b7 " + num(a.voltage_kv, 0) + " kV" : "")}),
+      el("span", {text:"window to " + a.window_end + " UTC"}), el("span", {text:"rule score " + a.risk_score + "/10"}),
+      el("span", {text:"confidence " + (a.confidence || "?")})));
+    li.append(el("p", {class:"facts", text:`Nearest heat ${num(a.nearest_km, 2)} km \u00b7 ${a.hotspot_count} hotspots \u00b7 ${a.downwind_count} upwind of the asset \u00b7 wind ${num(a.wind_speed_kmh)} km/h from ${compass(a.wind_from_deg)}, gusts ${num(a.wind_gust_kmh)} \u00b7 humidity ${num(a.humidity_pct, 0)}% \u00b7 ${num(a.temperature_c)}\u00b0C`}));
+    if (a.agency_match && a.agency_match !== "NONE") li.append(el("p", {class:"facts", text:"Official incident: " + a.agency_match}));
+    li.append(el("p", {text:a.evidence || ""}));
+    if (a.next_check) li.append(el("p", {class:"facts", text:"Next: " + a.next_check}));
+    const d = el("div", {class:"decide"});
+    if (a.decision) d.append(el("span", {class:"decided", text:"Operator: " + a.decision + (a.decision_reason ? " (" + a.decision_reason + ")" : "")}));
+    else if (live) {
+      const sel = el("select", {"aria-label":"Reason for " + name(a)});
+      ["", "Real fire, acting on it", "Industrial heat (plant or mill)", "Planned burn", "Already handled by fire agency", "Other"].forEach(r => sel.append(el("option", {value:r, text:r || "Reason (optional)"})));
+      const send = async decision => {
+        d.querySelectorAll("button").forEach(b => b.disabled = true);
+        const r = await fetch("api/decide", {method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({asset_id:a.asset_id, window_end:a.window_end, decision, reason:sel.value, operator:"control room"})});
+        d.textContent = ""; d.append(el("span", {class:"decided", role:"status", text: r.ok ? "Saved: " + decision + " (written to Kafka)" : "Could not save"}));
+      };
+      const ok = el("button", {type:"button", class:"confirm", text:"Confirm", "aria-label":"Confirm recommendation for " + name(a)}); ok.onclick = () => send("CONFIRM");
+      const no = el("button", {type:"button", class:"dismiss", text:"Dismiss", "aria-label":"Dismiss recommendation for " + name(a)}); no.onclick = () => send("DISMISS");
+      d.append(ok, no, sel);
+    }
+    li.append(d); list.append(li);
+    a._card = "card-" + i;
+  });
+}
+
+function drawMap() {
+  if (!window.L) return;
+  if (!map) {
+    map = L.map("map", {scrollWheelZoom:false}).setView([-34.5, 147.5], 6);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, className:"dark-tiles",
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  }
+  if (layer) layer.remove();
+  layer = L.layerGroup().addTo(map);
+  state.incidents.forEach(i => L.circleMarker([i.latitude, i.longitude], {radius:5, color:"#ff8a3d", weight:2, fillColor:"#fff", fillOpacity:.9})
+    .bindTooltip(`${i.agency}: ${i.title} (${i.status || i.alert_level || ""})`).addTo(layer));
+  const best = {};
+  state.actions.filter(a => filter === "ALL" || a.action === filter).forEach(a => {
+    const rank = ACTIONS.findIndex(x => x[0] === a.action);
+    if (!best[a.asset_id] || rank < best[a.asset_id].rank) best[a.asset_id] = {a, rank};
+  });
+  Object.values(best).forEach(({a}) => {
+    const cls = CLS[a.action] || "none";
+    L.circleMarker([a.asset_lat, a.asset_lon], {radius: cls === "isolate" ? 9 : 7, color:"#000", weight:1, fillColor:COLOR[cls], fillOpacity:.95})
+      .bindTooltip(`${a.action}: ${name(a)}`).on("click", () => { const c = document.getElementById(a._card); if (c) { c.scrollIntoView({behavior:"smooth", block:"center"}); c.focus?.(); } })
+      .addTo(layer);
+  });
+}
+
+function drawIncidents() {
+  document.getElementById("inc-n").textContent = state.incidents.length;
+  const tb = document.getElementById("inc"); tb.textContent = "";
+  state.incidents.forEach(i => tb.append(el("tr", {}, el("td", {text:i.agency}), el("td", {text:i.title || ""}), el("td", {text:i.fire_type || ""}),
+    el("td", {text:i.status || i.alert_level || ""}), el("td", {text:i.size_ha === null || i.size_ha === undefined ? "" : String(i.size_ha)}))));
+}
+
+load();
+setInterval(() => { if (live) load(); }, 15000);
+</script>
+</body>
+</html>

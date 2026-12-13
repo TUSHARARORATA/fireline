@@ -1,0 +1,116 @@
+{
+ "window_end_utc": "2026-12-10 18:00",
+ "dismissed_window_utc": "2026-12-08 18:00",
+ "operator_decisions": [
+  {
+   "asset_id": "osm-way-263921943",
+   "window_end": "2026-12-08 18:00",
+   "decision": "DISMISS",
+   "reason": "Industrial heat: Port Kembla steelworks, patrol found no fire",
+   "operator": "control room",
+   "decided_at": "2026-12-13T07:19:44+00:00"
+  },
+  {
+   "asset_id": "osm-way-255998114",
+   "window_end": "2026-12-08 18:00",
+   "decision": "DISMISS",
+   "reason": "Industrial heat: Port Kembla steelworks, patrol found no fire",
+   "operator": "control room",
+   "decided_at": "2026-12-13T07:19:52+00:00"
+  },
+  {
+   "asset_id": "osm-way-261770824",
+   "window_end": "2026-12-08 18:00",
+   "decision": "DISMISS",
+   "reason": "Industrial heat: Port Kembla steelworks, patrol found no fire",
+   "operator": "control room",
+   "decided_at": "2026-12-13T07:19:52+00:00"
+  },
+  {
+   "asset_id": "osm-way-255775138",
+   "window_end": "2026-12-08 18:00",
+   "decision": "DISMISS",
+   "reason": "Industrial heat: Port Kembla steelworks, patrol found no fire",
+   "operator": "control room",
+   "decided_at": "2026-12-13T07:19:52+00:00"
+  },
+  {
+   "asset_id": "osm-way-261770853",
+   "window_end": "2026-12-08 18:00",
+   "decision": "DISMISS",
+   "reason": "Industrial heat: Port Kembla steelworks, patrol found no fire",
+   "operator": "control room",
+   "decided_at": "2026-12-13T07:19:53+00:00"
+  },
+  {
+   "asset_id": "osm-way-263921937",
+   "window_end": "2026-12-08 18:00",
+   "decision": "DISMISS",
+   "reason": "Industrial heat: Port Kembla steelworks, patrol found no fire",
+   "operator": "control room",
+   "decided_at": "2026-12-13T07:19:53+00:00"
+  }
+ ],
+ "rows": [
+  {
+   "asset_id": "osm-way-255775138",
+   "asset_name": "Outer Harbour Transmission Substation",
+   "before": "SEND PATROL",
+   "before_evidence": "Seventeen heat detections are upwind of the substation with the nearest at 1.44 km, but gusts are only 7.2 km/h and humidity is 96%, posing low immediate spread risk. No official fire incident or prior dismissal decision exists for this asset.",
+   "after": "SEND PATROL",
+   "after_evidence": "The nearest heat detection is only 1.44 km away and upwind, with 17 hotspots surrounding the asset, none flagged as recurring industrial sources this window. Weather is mild (96% humidity, gusts 7.2 km/h) and no official fire incident exists, but a previous steelworks dismissal no longer fully explains the pattern.",
+   "cites_operator_decision": true
+  },
+  {
+   "asset_id": "osm-way-261770824",
+   "asset_name": "Inner Harbour Zone Substation",
+   "before": "SEND PATROL",
+   "before_evidence": "The nearest satellite heat detection is 1.71 km from the substation and is upwind, but wind is very light at 4.6 km/h with gusts of only 7.2 km/h and humidity is 96%, indicating calm, moist conditions. No official fire agency incident is recorded in the area.",
+   "after": "SEND PATROL",
+   "after_evidence": "The earlier dismissal was based on steelworks industrial heat, but today's hotspots do not match a persistent industrial pattern, and the nearest heat site is 1.71 km upwind of the asset with 17 detections within 10 km. No official fire incident is recorded, and weather is mild (gusts 7.2 km/h, humidity 96%).",
+   "cites_operator_decision": true
+  },
+  {
+   "asset_id": "osm-way-255998114",
+   "asset_name": "BOC Substation",
+   "before": "SEND PATROL",
+   "before_evidence": "The nearest heat site is 1.17 km away with 17 hotspots detected within 10 km, triggering a patrol. However, no fire is upwind, weather is benign (gusts only 7.2 km/h, humidity 96%), and no official incident or prior decision exists.",
+   "after": "NO ACTION",
+   "after_evidence": "A control-room operator dismissed this substation on 2026-12-08 citing industrial heat from Port Kembla steelworks with no fire found on patrol. No official fire incidents appear in the area today, and weather conditions are benign \u2014 calm winds (4.6 km/h gusts, 7.2 km/h), very high humidity at 96%, and no heat site is both close and upwind.",
+   "cites_operator_decision": true
+  },
+  {
+   "asset_id": "osm-way-263921937",
+   "asset_name": "CRM Zone Substation",
+   "before": "SEND PATROL",
+   "before_evidence": "The nearest heat source is only 1.23 km away and is upwind of the substation, with 14 of 17 detected hotspots also upwind. Weather conditions are benign (gusts 7.2 km/h, humidity 96%), but no official incident has confirmed or ruled out the heat source.",
+   "after": "SEND PATROL",
+   "after_evidence": "The nearest heat detection is 1.23 km away with 14 of 17 hotspots upwind, though weather is calm (gusts 7.2 km/h, humidity 96%). The earlier dismissal cited steelworks industrial heat, but today's detections do not show the consistent daily pattern expected of industrial sources.",
+   "cites_operator_decision": true
+  },
+  {
+   "asset_id": "osm-way-263921943",
+   "asset_name": "Port Kembla Zone Substation",
+   "before": "SEND PATROL",
+   "before_evidence": "Seventeen satellite heat detections are present within 10 km, the nearest at 1.79 km, with no confirmed industrial explanation. All hotspots are crosswind or downwind, weather is calm and humid, and no official fire incident has been registered.",
+   "after": "WATCH",
+   "after_evidence": "No official fire incidents in the area. The nearest heat site is 1.79 km away but is not upwind, weather is very benign (humidity 96%, gusts only 7 km/h), and a prior patrol at this substation found only steelworks heat with no fire.",
+   "cites_operator_decision": true
+  },
+  {
+   "asset_id": "osm-way-261770853",
+   "asset_name": "Lysaghts Springhill Zone Substation",
+   "before": "WATCH",
+   "before_evidence": "The nearest heat site is only 0.53 km away but is downwind of the asset, so no close upwind fire threat exists. Weather conditions are benign \u2014 gusts just 7.2 km/h, humidity at 96% \u2014 and no official fire incidents are recorded within the search area.",
+   "after": "NO ACTION",
+   "after_evidence": "An operator dismissed this substation on 2026-12-08, with a patrol confirming the heat signatures are from the Port Kembla steelworks, not a fire. No official incidents exist in the area, no hotspots are upwind, and weather is calm with 96% humidity.",
+   "cites_operator_decision": true
+  }
+ ],
+ "summary": {
+  "substations": 6,
+  "patrols_before": 5,
+  "patrols_after": 3,
+  "cite_the_decision": 6
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "fireline",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "media": "node scripts/make-media.mjs",
+    "a11y": "node scripts/check-a11y.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "playwright": "^1.49.0",
+    "gifenc": "^1.0.3",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,91 @@
+{
+ "generated_from": "docs/data/state.json (Lightning Tables snapshot) + feeds/cache (what the feed sent)",
+ "snapshot_at": "2026-12-13T07:27:12+00:00",
+ "inputs": {
+  "substations_watched": 2821,
+  "hotspots_7d": 1704,
+  "hotspot_period_utc": [
+   "2026-12-06 02:53:00+00:00",
+   "2026-12-12 16:26:00+00:00"
+  ],
+  "agency_incidents": 89
+ },
+ "flink": {
+  "substation_windows_scored": 1496,
+  "substations_with_heat_within_10km": 452,
+  "windows_recognised_as_industrial_heat": 687,
+  "industrial_share": 0.459
+ },
+ "agent": {
+  "recommendations": 162,
+  "by_action": {
+   "ISOLATE REVIEW": 16,
+   "SEND PATROL": 113,
+   "WATCH": 33
+  },
+  "isolate_or_patrol": 129,
+  "isolate_or_patrol_with_no_official_incident_nearby": 72,
+  "guardrail_downgrades": 0
+ },
+ "operator": {
+  "reviewed": 6,
+  "confirmed": 0
+ },
+ "feedback_loop": {
+  "substations": 6,
+  "patrols_before": 5,
+  "patrols_after": 3,
+  "cite_the_decision": 6
+ },
+ "timing_check_vic": {
+  "radius_km": 3.0,
+  "fires_checked": 6,
+  "fires_with_a_hotspot": 1,
+  "satellite_first": 0,
+  "agency_first": 1,
+  "rows": [
+   {
+    "incident": "Moolap - Reedy Lake",
+    "agency": "VIC Emergency",
+    "reported_at": "2026-12-12 09:31:00+00:00",
+    "first_hotspot": null,
+    "satellite_minus_agency_min": null
+   },
+   {
+    "incident": "Framlingham Forest - Forest Rd",
+    "agency": "VIC Emergency",
+    "reported_at": "2026-12-12 05:00:00+00:00",
+    "first_hotspot": null,
+    "satellite_minus_agency_min": null
+   },
+   {
+    "incident": "Wild Dog Ck - Lukies Road - Numurkah",
+    "agency": "VIC Emergency",
+    "reported_at": "2026-12-09 06:30:00+00:00",
+    "first_hotspot": "2026-12-09T14:58:00+00:00",
+    "satellite_minus_agency_min": 508
+   },
+   {
+    "incident": "Cobram - Koonoomoo",
+    "agency": "VIC Emergency",
+    "reported_at": "2026-12-11 20:00:00+00:00",
+    "first_hotspot": null,
+    "satellite_minus_agency_min": null
+   },
+   {
+    "incident": "Murchison - Oval Bend Camp Area",
+    "agency": "VIC Emergency",
+    "reported_at": "2026-12-12 03:15:00+00:00",
+    "first_hotspot": null,
+    "satellite_minus_agency_min": null
+   },
+   {
+    "incident": "Framlingham Rd",
+    "agency": "VIC Emergency",
+    "reported_at": "2026-12-12 04:01:00+00:00",
+    "first_hotspot": null,
+    "satellite_minus_agency_min": null
+   }
+  ]
+ }
+}
