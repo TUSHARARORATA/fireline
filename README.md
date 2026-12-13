@@ -15,7 +15,7 @@ Confluent Streamhouse Builders Day 2026 · Kafka + Flink SQL + Streaming Agents 
   <img src="docs/img/video-poster.jpg" alt="FireLine demo video: satellite heat near substations in New South Wales and Victoria, scored by Flink and explained by a Streaming Agent" width="820">
 </a>
 
-<sub>▶ Click the picture for the demo video (2:43, attached to the [v1.0 release](https://github.com/TUSHARARORATA/fireline/releases/tag/v1.0) with captions). Every frame is the real dashboard on the real run.</sub>
+<sub>▶ Click the picture for the demo video (2:43, attached to the <a href="https://github.com/TUSHARARORATA/fireline/releases/tag/v1.0">v1.0 release</a> with captions). Every frame is the real dashboard on the real run.</sub>
 
 </div>
 
