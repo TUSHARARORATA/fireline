@@ -7,15 +7,15 @@
 Confluent Streamhouse Builders Day 2026 · Kafka + Flink SQL + Streaming Agents + Real-Time Context Engine + Lightning Tables + managed HTTP Source connector
 
 [**Open the live dashboard**](https://tushararorata.github.io/fireline/) ·
-[**Watch the 2:43 demo**](https://github.com/TUSHARARORATA/fireline/releases/download/v1.0/fireline-demo.mp4) ·
+[**Watch the 2:46 demo on YouTube**](https://youtu.be/B5TFa9mHZWA) ·
 [**Pitch deck**](docs/FireLine-Pitch.pptx) ·
 [**Run data (JSON)**](docs/data)
 
-<a href="https://github.com/TUSHARARORATA/fireline/releases/download/v1.0/fireline-demo.mp4">
-  <img src="docs/img/video-poster.jpg" alt="FireLine demo video: satellite heat near substations in New South Wales and Victoria, scored by Flink and explained by a Streaming Agent" width="820">
+<a href="https://youtu.be/B5TFa9mHZWA">
+  <img src="docs/img/video-poster.jpg" alt="Watch the FireLine demo video on YouTube: satellite heat near substations in New South Wales and Victoria, scored by Flink and explained by a Streaming Agent" width="820">
 </a>
 
-<sub>▶ Click the picture for the demo video (2:43, attached to the <a href="https://github.com/TUSHARARORATA/fireline/releases/tag/v1.0">v1.0 release</a> with captions). Every frame is the real dashboard on the real run.</sub>
+<sub>▶ Click the picture to watch the demo on YouTube (2:46, with chapters and captions). The MP4 and captions file are also attached to the <a href="https://github.com/TUSHARARORATA/fireline/releases/tag/v1.0">v1.0 release</a>. Every frame is the real dashboard on the real run.</sub>
 
 </div>
 

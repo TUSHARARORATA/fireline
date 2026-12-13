@@ -22,6 +22,7 @@ OUT = ROOT / "docs" / "FireLine-Pitch.pptx"
 R = json.loads((ROOT / "docs" / "data" / "results.json").read_text())
 REPO = "github.com/TUSHARARORATA/fireline"
 DASH = "tushararorata.github.io/fireline"
+VIDEO = "youtu.be/B5TFa9mHZWA"
 
 BG = RGBColor(15, 20, 25)
 CARD = RGBColor(24, 32, 41)
@@ -173,6 +174,7 @@ text(s, 0.9, 1.8, 11, 1.2, "FireLine", 64, WHITE, True)
 text(s, 0.9, 3.0, 11.5, 0.7, "Every fire signal, joined to every substation, with a reason.", 26, ORANGE)
 links(s, 0.9, 3.9, 11.5, 1.8, [
     ("Live dashboard: ", DASH, "https://" + DASH),
+    ("Demo video: ", VIDEO, "https://" + VIDEO),
     ("Code: ", REPO, "https://" + REPO),
 ])
 text(s, 0.9, 5.8, 11.5, 1.0, "Tushar Arora · Thank you.", 18, MUTED)
