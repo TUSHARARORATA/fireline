@@ -115,6 +115,20 @@ flowchart LR
 - **Guardrail after the agent.** If the agent says ISOLATE REVIEW but the heat is not within 3 km *and* upwind, SQL downgrades it to SEND PATROL. In this run the agent never needed it (0 downgrades).
 - **The loop closes in Kafka.** Confirm and Dismiss are Avro records in `operator_decisions`. The agent's MCP tool queries that topic for the same substation before it answers.
 
+### The same pipeline in Confluent Stream Lineage
+
+Screenshot of Stream Lineage in the Confluent Cloud environment that ran FireLine (13 Dec 2026, last 24 hours: 10 topics, 50 applications). Click any image for full size.
+
+[![Confluent Stream Lineage of FireLine: HTTP Source connector and producer, five source topics, the fireline-exposure and fireline-risk Flink statements, asset_fire_risk, the fireline-actions agent statements, fire_actions and fire_actions_after_feedback, and the consumer groups that serve them](docs/img/lineage/full.png)](docs/img/lineage/full.png)
+
+| 1. Sources and ingest | 2. Flink: hotspot exposure |
+|---|---|
+| [![HTTP Source connector writing weather_raw, a Flink statement turning it into fire_weather, and the producer writing fire_hotspots, grid_assets, operator_decisions and agency_incidents](docs/img/lineage/1-sources.png)](docs/img/lineage/1-sources.png) | [![fire_weather, fire_hotspots and grid_assets feeding the fireline-exposure Flink statements into hotspot_exposure](docs/img/lineage/2-exposure.png)](docs/img/lineage/2-exposure.png) |
+| **3. Flink: substation fire risk** | **4. Streaming Agent and outputs** |
+| [![hotspot_exposure feeding the fireline-risk Flink statements into asset_fire_risk](docs/img/lineage/3-risk.png)](docs/img/lineage/3-risk.png) | [![asset_fire_risk feeding the fireline-actions agent statements into fire_actions, the feedback run into fire_actions_after_feedback, and the consumer groups that read them](docs/img/lineage/4-agent.png)](docs/img/lineage/4-agent.png) |
+
+The `fireline-*` statements are the pipeline. Statements named `fl-peek-*` are short read-only queries used to inspect results, and the `task-env-…` consumer groups appear on exactly the topics with the Real-Time Context Engine and Lightning Tables switched on: they serve those topics to the agent and the dashboard.
+
 ## 6. Results on real data
 
 Run of 6 to 12 December 2026 (UTC), New South Wales and Victoria. All numbers are in [`docs/data/results.json`](docs/data/results.json) and [`docs/data/feedback_proof.json`](docs/data/feedback_proof.json).
