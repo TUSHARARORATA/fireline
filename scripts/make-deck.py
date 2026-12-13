@@ -111,7 +111,7 @@ s = slide()
 heading(s, "Power lines start the deadliest bushfires", "On the hottest, driest, windiest days. Primary sources, linked in the README")
 card(s, 0.7, 1.9, 3.85, 2.45, "5 of 11", "major fires on Black Saturday (7 Feb 2009) were caused by failed electricity assets. Kilmore East alone killed 119 people.", RED)
 card(s, 4.75, 1.9, 3.85, 2.45, "A$494.7M", "Kilmore East class action settlement (Supreme Court of Victoria, 23 Dec 2014); AusNet paid A$378.6M.", RED)
-card(s, 8.8, 1.9, 3.85, 2.45, "US$13.5B", "PG&E Fire Victim Trust after the Camp Fire (85 deaths), started by a PG&E transmission tower.", RED)
+card(s, 8.8, 1.9, 3.85, 2.45, "US$13.5B", "PG&E settlement for three California fire events, including the Camp Fire (85 deaths), started by a PG&E tower.", RED)
 text(s, 0.7, 4.7, 12, 2.0,
      "On a high fire-danger day a network control room must decide, asset by asset: switch off, send a patrol, or keep watching.\n"
      "The signals exist (satellites, weather, fire agencies) but they arrive in different places, and nobody joins them to the network's own assets.",
