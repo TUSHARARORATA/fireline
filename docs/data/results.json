@@ -1,6 +1,6 @@
 {
  "generated_from": "docs/data/state.json (Lightning Tables snapshot) + feeds/cache (what the feed sent)",
- "snapshot_at": "2026-12-13T07:27:12+00:00",
+ "snapshot_at": "2026-12-13T07:54:55+00:00",
  "inputs": {
   "substations_watched": 2821,
   "hotspots_7d": 1704,
@@ -8,7 +8,7 @@
    "2026-12-06 02:53:00+00:00",
    "2026-12-12 16:26:00+00:00"
   ],
-  "agency_incidents": 89
+  "agency_incidents": 99
  },
  "flink": {
   "substation_windows_scored": 1496,
@@ -28,7 +28,7 @@
   "guardrail_downgrades": 0
  },
  "operator": {
-  "reviewed": 6,
+  "reviewed": 10,
   "confirmed": 0
  },
  "feedback_loop": {

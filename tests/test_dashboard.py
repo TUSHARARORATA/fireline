@@ -25,6 +25,15 @@ def test_latest_decision_wins_and_counts_agreement():
     assert state["counts"]["reviewed"] == 2 and state["counts"]["confirmed"] == 1 and state["counts"]["agreement"] == 0.5
 
 
+def test_new_decision_shows_at_once_in_the_cached_state():
+    state = server.summarise([action("a1", "w1", "SEND PATROL"), action("a1", "w2", "SEND PATROL")], [], [], [])
+    server.apply_decision(state, "a1", "w1", "DISMISS", "Industrial heat")
+    by_window = {a["window_end"]: a for a in state["actions"]}
+    assert by_window["w1"]["decision"] == "DISMISS" and by_window["w1"]["decision_reason"] == "Industrial heat"
+    assert by_window["w2"]["decision"] is None
+    assert state["counts"]["reviewed"] == 1 and state["counts"]["agreement"] == 0.0
+
+
 def test_most_urgent_action_first_then_higher_score():
     actions = [action("w", "x", "WATCH", 9), action("p", "x", "SEND PATROL", 4), action("i", "x", "ISOLATE REVIEW", 6),
                action("p2", "x", "SEND PATROL", 7)]

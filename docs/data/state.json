@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T07:27:12+00:00",
+ "updated_at": "2026-12-13T07:54:55+00:00",
  "counts": {
   "risk_windows": 1496,
   "assets_exposed": 452,
@@ -10,8 +10,8 @@
    "SEND PATROL": 113,
    "WATCH": 33
   },
-  "incidents": 89,
-  "reviewed": 6,
+  "incidents": 99,
+  "reviewed": 10,
   "confirmed": 0,
   "agreement": 0.0
  },
@@ -209,8 +209,8 @@
    "agency_match": "NONE",
    "evidence": "The nearest heat site is 1.74 km away and all three detected hotspots are upwind of the substation, satisfying the close-and-upwind threshold. Although gusts (32.4 km/h) fall below the dangerous-weather gust limit, humidity is very low at 29%, and no prior dismissal or industrial explanation applies.",
    "next_check": "Confirm whether the hotspots are consistent with known industrial sources at that location, and re-evaluate if wind picks up or humidity drops further in the next 30 minutes.",
-   "decision": null,
-   "decision_reason": null
+   "decision": "DISMISS",
+   "decision_reason": "Industrial heat (plant or mill)"
   },
   {
    "asset_id": "osm-way-169794711",
@@ -3037,8 +3037,8 @@
    "agency_match": "NONE",
    "evidence": "The nearest heat detection is just 350 m from the substation, well within the 5 km patrol threshold. However, it is not upwind, weather is calm with 98% humidity and light winds at 5.5 km/h, so fire spread risk is low for now.",
    "next_check": "Patrol should visually confirm the heat source identity at 350 m and report back; if confirmed as industrial or benign, consider logging a dismissal decision to streamline future alerts.",
-   "decision": null,
-   "decision_reason": null
+   "decision": "DISMISS",
+   "decision_reason": "Industrial heat (plant or mill)"
   },
   {
    "asset_id": "osm-way-244110293",
@@ -3121,8 +3121,8 @@
    "agency_match": "NONE",
    "evidence": "The nearest heat site is only 1.04 km from the substation, triggering a proximity patrol. Weather is very benign \u2014 98% humidity, 14 km/h gusts, 12.8 \u00b0C \u2014 with no hotspots upwind and no official fire incident confirmed in the area.",
    "next_check": "Patrol should confirm whether the heat source is a known industrial or benign site (e.g. landfill, chimney) and report back; if confirmed non-fire, reclassify for future NO ACTION treatment.",
-   "decision": null,
-   "decision_reason": null
+   "decision": "DISMISS",
+   "decision_reason": "Industrial heat (plant or mill)"
   },
   {
    "asset_id": "osm-way-97977789",
@@ -3429,8 +3429,8 @@
    "agency_match": "NONE",
    "evidence": "Seventeen satellite heat detections are present within 10 km, the nearest at 1.79 km, with no confirmed industrial explanation. All hotspots are crosswind or downwind, weather is calm and humid, and no official fire incident has been registered.",
    "next_check": "Patrol should confirm whether the 1.79 km hotspot is a legitimate fire or an unregistered industrial source, and report back before the next 6-hour window closes.",
-   "decision": null,
-   "decision_reason": null
+   "decision": "DISMISS",
+   "decision_reason": "Industrial heat (plant or mill)"
   },
   {
    "asset_id": "osm-way-509601333",
@@ -4555,6 +4555,214 @@
  ],
  "incidents": [
   {
+   "incident_id": "vic-ESTA:261211275",
+   "agency": "VIC Emergency",
+   "title": "Wychitella-Quambatook Rd",
+   "fire_type": "Bushfire",
+   "alert_level": null,
+   "status": "Safe",
+   "size_ha": null,
+   "latitude": -36.186939582897864,
+   "longitude": 143.5710477579749,
+   "reported_at": "2026-12-13 03:15:00.000000+00",
+   "updated_at": "2026-12-13 07:48:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689891",
+   "agency": "NSW RFS",
+   "title": "COLEMAN ST, BEXHILL",
+   "fire_type": "Other",
+   "alert_level": "Not Applicable",
+   "status": "Responding",
+   "size_ha": 0,
+   "latitude": -28.76398899999998,
+   "longitude": 153.34651200100006,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:45:00.000000+00"
+  },
+  {
+   "incident_id": "vic-ESTA:261211477",
+   "agency": "VIC Emergency",
+   "title": "St Albans",
+   "fire_type": "Structure Fire",
+   "alert_level": null,
+   "status": "Safe",
+   "size_ha": null,
+   "latitude": -37.749592003999744,
+   "longitude": 144.81314606645532,
+   "reported_at": "2026-12-13 07:43:08.000000+00",
+   "updated_at": "2026-12-13 07:44:14.272000+00"
+  },
+  {
+   "incident_id": "vic-ESTA:261211476",
+   "agency": "VIC Emergency",
+   "title": "Lalor",
+   "fire_type": "Fire",
+   "alert_level": null,
+   "status": "Complete",
+   "size_ha": null,
+   "latitude": -37.67061606369698,
+   "longitude": 145.01183778396089,
+   "reported_at": "2026-12-13 07:41:49.000000+00",
+   "updated_at": "2026-12-13 07:44:01.712000+00"
+  },
+  {
+   "incident_id": "vic-ESTA:261211461",
+   "agency": "VIC Emergency",
+   "title": "Carnegie",
+   "fire_type": "Structure Fire",
+   "alert_level": null,
+   "status": "Safe",
+   "size_ha": null,
+   "latitude": -37.89008771821309,
+   "longitude": 145.05457258432693,
+   "reported_at": "2026-12-13 07:24:12.000000+00",
+   "updated_at": "2026-12-13 07:41:02.882000+00"
+  },
+  {
+   "incident_id": "rfs-689887",
+   "agency": "NSW RFS",
+   "title": "DANIELS RD, CORAMBA",
+   "fire_type": "Car Fire",
+   "alert_level": "Not Applicable",
+   "status": "Not yet controlled",
+   "size_ha": 0,
+   "latitude": -30.21714899999995,
+   "longitude": 153.0048180000001,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:41:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689890",
+   "agency": "NSW RFS",
+   "title": "RICHMOND RD, MARSDEN PARK",
+   "fire_type": "MVA/Transport",
+   "alert_level": "Not Applicable",
+   "status": "Not yet controlled",
+   "size_ha": 0,
+   "latitude": -33.69765090899995,
+   "longitude": 150.83161926200012,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:40:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689889",
+   "agency": "NSW RFS",
+   "title": "ANGOPHORA DR, POKOLBIN",
+   "fire_type": "Vehicle/Equipment Fire",
+   "alert_level": "Not Applicable",
+   "status": "Responding",
+   "size_ha": 0,
+   "latitude": -32.74385899999993,
+   "longitude": 151.3268779990001,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:39:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689877",
+   "agency": "NSW RFS",
+   "title": "HUME MTWY (SOUTHBOUND), PHEASANTS NEST",
+   "fire_type": "MVA/Transport",
+   "alert_level": "Not Applicable",
+   "status": "Under control",
+   "size_ha": 0,
+   "latitude": -34.29276657099996,
+   "longitude": 150.62356567400002,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:39:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689825",
+   "agency": "NSW RFS",
+   "title": "MID WESTERN HWY, WEETHALLE",
+   "fire_type": "Grass Fire",
+   "alert_level": "Advice",
+   "status": "Under control",
+   "size_ha": 253,
+   "latitude": -33.88938270099993,
+   "longitude": 146.6786493630001,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:28:00.000000+00"
+  },
+  {
+   "incident_id": "vic-102744010",
+   "agency": "VIC Emergency",
+   "title": "Dargo - Dalmore Road",
+   "fire_type": "Bushfire",
+   "alert_level": null,
+   "status": "Not Yet Under Control",
+   "size_ha": 0.2,
+   "latitude": -37.42496194191401,
+   "longitude": 147.26729647213764,
+   "reported_at": "2026-12-13 05:35:00.000000+00",
+   "updated_at": "2026-12-13 07:27:41.599000+00"
+  },
+  {
+   "incident_id": "rfs-689888",
+   "agency": "NSW RFS",
+   "title": "CHINNOCKS RD, WALCHA",
+   "fire_type": "Bush Fire",
+   "alert_level": "Not Applicable",
+   "status": "Responding",
+   "size_ha": 0,
+   "latitude": -31.042654999999968,
+   "longitude": 151.86479100000008,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:27:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689876",
+   "agency": "NSW RFS",
+   "title": "MILLIE RD, BULYEROI",
+   "fire_type": "Grass Fire",
+   "alert_level": "Advice",
+   "status": "Not yet controlled",
+   "size_ha": 0,
+   "latitude": -29.789830999999936,
+   "longitude": 149.15465500000005,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:26:00.000000+00"
+  },
+  {
+   "incident_id": "vic-ESTA:261211458",
+   "agency": "VIC Emergency",
+   "title": "Thomastown",
+   "fire_type": "Non Structure Fire",
+   "alert_level": null,
+   "status": "Responding",
+   "size_ha": null,
+   "latitude": -37.67812317195255,
+   "longitude": 145.02882397783816,
+   "reported_at": "2026-12-13 07:21:39.000000+00",
+   "updated_at": "2026-12-13 07:24:31.002000+00"
+  },
+  {
+   "incident_id": "vic-ESTA:261211459",
+   "agency": "VIC Emergency",
+   "title": "Narre Warren",
+   "fire_type": "Other",
+   "alert_level": null,
+   "status": "Responding",
+   "size_ha": null,
+   "latitude": -38.00088057342796,
+   "longitude": 145.29330368463226,
+   "reported_at": "2026-12-13 07:23:00.000000+00",
+   "updated_at": "2026-12-13 07:23:00.000000+00"
+  },
+  {
+   "incident_id": "rfs-689714",
+   "agency": "NSW RFS",
+   "title": "RUTLEDGES RD, UPPER MONGOGARIE",
+   "fire_type": "Grass Fire",
+   "alert_level": "Advice",
+   "status": "Not yet controlled",
+   "size_ha": 83,
+   "latitude": -28.98511695899998,
+   "longitude": 152.7734832760001,
+   "reported_at": null,
+   "updated_at": "2026-12-13 07:22:00.000000+00"
+  },
+  {
    "incident_id": "rfs-689885",
    "agency": "NSW RFS",
    "title": "Major Innes Rd, Port Macquarie",
@@ -4568,19 +4776,6 @@
    "updated_at": "2026-12-13 07:20:00.000000+00"
   },
   {
-   "incident_id": "vic-ESTA:261211447",
-   "agency": "VIC Emergency",
-   "title": "Melbourne Rd",
-   "fire_type": "Other",
-   "alert_level": null,
-   "status": "Safe",
-   "size_ha": null,
-   "latitude": -37.49398811258643,
-   "longitude": 144.60578402173064,
-   "reported_at": "2026-12-13 07:07:00.000000+00",
-   "updated_at": "2026-12-13 07:19:00.000000+00"
-  },
-  {
    "incident_id": "rfs-689886",
    "agency": "NSW RFS",
    "title": "ROSENEATH RD, WATSONS CREEK",
@@ -4591,6 +4786,19 @@
    "latitude": -30.699380000999952,
    "longitude": 150.99017000000003,
    "reported_at": null,
+   "updated_at": "2026-12-13 07:19:00.000000+00"
+  },
+  {
+   "incident_id": "vic-ESTA:261211447",
+   "agency": "VIC Emergency",
+   "title": "Melbourne Rd",
+   "fire_type": "Other",
+   "alert_level": null,
+   "status": "Safe",
+   "size_ha": null,
+   "latitude": -37.49398811258643,
+   "longitude": 144.60578402173064,
+   "reported_at": "2026-12-13 07:07:00.000000+00",
    "updated_at": "2026-12-13 07:19:00.000000+00"
   },
   {
@@ -4815,19 +5023,6 @@
    "updated_at": "2026-12-13 06:49:00.000000+00"
   },
   {
-   "incident_id": "rfs-689877",
-   "agency": "NSW RFS",
-   "title": "HUME MTWY (SOUTHBOUND), PHEASANTS NEST",
-   "fire_type": "MVA/Transport",
-   "alert_level": "Not Applicable",
-   "status": "Not yet controlled",
-   "size_ha": 0,
-   "latitude": -34.29276657099996,
-   "longitude": 150.62356567400002,
-   "reported_at": null,
-   "updated_at": "2026-12-13 06:49:00.000000+00"
-  },
-  {
    "incident_id": "rfs-689882",
    "agency": "NSW RFS",
    "title": "KANANGRA VALE RD, WALCHA",
@@ -4891,19 +5086,6 @@
    "longitude": 147.5827700000001,
    "reported_at": null,
    "updated_at": "2026-12-13 06:46:00.000000+00"
-  },
-  {
-   "incident_id": "rfs-689876",
-   "agency": "NSW RFS",
-   "title": "MILLIE RD, BULYEROI",
-   "fire_type": "Burn off",
-   "alert_level": "Not Applicable",
-   "status": "Not yet controlled",
-   "size_ha": 0,
-   "latitude": -29.789830999999936,
-   "longitude": 149.15465500000005,
-   "reported_at": null,
-   "updated_at": "2026-12-13 06:43:00.000000+00"
   },
   {
    "incident_id": "rfs-689870",
@@ -5114,32 +5296,6 @@
    "updated_at": "2026-12-13 05:48:27.065000+00"
   },
   {
-   "incident_id": "rfs-689825",
-   "agency": "NSW RFS",
-   "title": "MID WESTERN HWY, WEETHALLE",
-   "fire_type": "Grass Fire",
-   "alert_level": "Advice",
-   "status": "Under control",
-   "size_ha": 253,
-   "latitude": -33.88938270099993,
-   "longitude": 146.6786493630001,
-   "reported_at": null,
-   "updated_at": "2026-12-13 05:46:00.000000+00"
-  },
-  {
-   "incident_id": "vic-102744010",
-   "agency": "VIC Emergency",
-   "title": "Dargo - Dalmore Road",
-   "fire_type": "Bushfire",
-   "alert_level": null,
-   "status": "Not Yet Under Control",
-   "size_ha": null,
-   "latitude": -37.4276,
-   "longitude": 147.2752,
-   "reported_at": "2026-12-13 05:35:00.000000+00",
-   "updated_at": "2026-12-13 05:45:52.268000+00"
-  },
-  {
    "incident_id": "rfs-689072",
    "agency": "NSW RFS",
    "title": "BULGA MOUNTAIN NOMBI",
@@ -5151,19 +5307,6 @@
    "longitude": 149.67697907100012,
    "reported_at": null,
    "updated_at": "2026-12-13 05:39:00.000000+00"
-  },
-  {
-   "incident_id": "vic-ESTA:261211275",
-   "agency": "VIC Emergency",
-   "title": "Wychitella-Quambatook Rd",
-   "fire_type": "Bushfire",
-   "alert_level": null,
-   "status": "Safe",
-   "size_ha": null,
-   "latitude": -36.186939582897864,
-   "longitude": 143.5710477579749,
-   "reported_at": "2026-12-13 03:15:00.000000+00",
-   "updated_at": "2026-12-13 05:35:00.000000+00"
   },
   {
    "incident_id": "vic-ESTA:261211377",
@@ -5333,19 +5476,6 @@
    "longitude": 151.32815551700003,
    "reported_at": null,
    "updated_at": "2026-12-13 04:25:00.000000+00"
-  },
-  {
-   "incident_id": "rfs-689714",
-   "agency": "NSW RFS",
-   "title": "RUTLEDGES RD, UPPER MONGOGARIE",
-   "fire_type": "Grass Fire",
-   "alert_level": "Advice",
-   "status": "Not yet controlled",
-   "size_ha": 78,
-   "latitude": -28.98511695899998,
-   "longitude": 152.7734832760001,
-   "reported_at": null,
-   "updated_at": "2026-12-13 04:24:00.000000+00"
   },
   {
    "incident_id": "rfs-689690",

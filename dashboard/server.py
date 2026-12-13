@@ -21,9 +21,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PORT = 8020
-CACHE_SECONDS = 5
+CACHE_SECONDS = 30
+RECENT_SECONDS = 600
 _cache = {"at": 0.0, "data": None}
 _lock = threading.Lock()
+_build_lock = threading.Lock()
+_recent = []  # (time, asset_id, window_end, decision, reason) made here, re-applied until Lightning has surely caught up
 _producer = None
 
 
@@ -121,11 +124,18 @@ def summarise(actions: list, risk: list, incidents: list, decisions: list) -> di
 
 
 def cached_state() -> dict:
-    with _lock:
-        if _cache["data"] is None or time.time() - _cache["at"] > CACHE_SECONDS:
-            _cache["data"] = build_state()
-            _cache["at"] = time.time()
+    """Rebuilding from Lightning takes tens of seconds, so readers get the last state while one thread rebuilds."""
+    if _cache["data"] is not None and (time.time() - _cache["at"] < CACHE_SECONDS or _build_lock.locked()):
         return _cache["data"]
+    with _build_lock:
+        if _cache["data"] is not None and time.time() - _cache["at"] < CACHE_SECONDS:
+            return _cache["data"]
+        data = build_state()
+        with _lock:
+            for _, *decision in _recent:
+                apply_decision(data, *decision)
+            _cache.update(data=data, at=time.time())
+    return _cache["data"]
 
 
 def get_producer():
@@ -161,7 +171,22 @@ def record_decision(asset_id: str, window_end: str, decision: str, reason: str, 
     })
     producer.flush(15)
     with _lock:
-        _cache["at"] = 0.0
+        now = time.time()
+        _recent[:] = [r for r in _recent if now - r[0] < RECENT_SECONDS]
+        _recent.append((now, asset_id, window_end, decision, reason))
+        if _cache["data"]:
+            apply_decision(_cache["data"], asset_id, window_end, decision, reason)
+
+
+def apply_decision(state: dict, asset_id: str, window_end: str, decision: str, reason: str) -> None:
+    """Show a decision at once; rebuilding the state from Lightning takes far longer than the page's refresh."""
+    for a in state["actions"]:
+        if a["asset_id"] == asset_id and a["window_end"] == window_end:
+            a["decision"], a["decision_reason"] = decision, reason or None
+    reviewed = [a for a in state["actions"] if a["decision"]]
+    confirmed = sum(1 for a in reviewed if a["decision"] == "CONFIRM")
+    state["counts"].update(reviewed=len(reviewed), confirmed=confirmed,
+                           agreement=round(confirmed / len(reviewed), 2) if reviewed else None)
 
 
 PAGE_PATH = ROOT / "docs" / "index.html"

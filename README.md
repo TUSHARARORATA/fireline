@@ -120,7 +120,7 @@ Run of 6 to 12 December 2026 (UTC), New South Wales and Victoria. All numbers ar
 
 | What | Result |
 |---|---|
-| Inputs | 1,704 satellite hotspots · 2,821 substations · 22,000+ hourly weather rows for 112 weather cells · 89 official incidents |
+| Inputs | 1,704 satellite hotspots · 2,821 substations · 22,000+ hourly weather rows for 112 weather cells · 99 official incidents |
 | Flink | **1,496** substation windows scored, across **452** substations with heat within 10 km |
 | Industrial heat | **687 windows (46%)** recognised as steady industrial heat (steelworks, gas plants) by the 7-day heat memory, and kept off the patrol list |
 | Streaming Agent | **162** recommendations: **16** isolate reviews, **113** patrols, **33** watch |
